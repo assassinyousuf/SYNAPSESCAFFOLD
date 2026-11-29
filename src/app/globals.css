@@ -1,0 +1,113 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: custom (Mineral Studio) · states: 8 · contrast: pass · v2.0.0
+ * pre-emit critique: P5 H5 E5 S5 R5 V4 · weakest: V, repeated workspace card rhythm; flattened nested wells with 1px hairlines */
+@import "tailwindcss";
+
+:root {
+  --color-paper: oklch(97.2% 0.005 150);
+  --color-surface: oklch(99.4% 0.002 150);
+  --color-surface-muted: oklch(94.2% 0.007 150);
+  --color-ink: oklch(21% 0.015 165);
+  --color-ink-muted: oklch(44% 0.014 165);
+  --color-rule: oklch(88% 0.008 150);
+
+  --color-accent: oklch(43% 0.085 170);
+  --color-accent-hover: oklch(37% 0.085 170);
+  --color-accent-soft: oklch(93% 0.025 170);
+  --color-accent-ink: oklch(98% 0.004 170);
+
+  --color-adapt: oklch(49% 0.13 55);
+  --color-adapt-soft: oklch(95% 0.028 65);
+  --color-adapt-border: oklch(84% 0.065 55);
+
+  --color-success: oklch(45% 0.11 152);
+  --color-success-soft: oklch(94% 0.03 152);
+  --color-success-border: oklch(82% 0.06 152);
+
+  --color-error: oklch(46% 0.14 25);
+  --color-error-soft: oklch(95% 0.025 25);
+  --color-error-border: oklch(84% 0.065 25);
+
+  --color-focus: oklch(46% 0.12 170);
+
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+}
+
+html,
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  overflow-x: clip;
+  width: 100%;
+  scrollbar-color: var(--color-rule) var(--color-paper);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+::selection {
+  background-color: var(--color-accent-soft);
+  color: var(--color-ink);
+}
+
+/* Instant, high-contrast keyboard focus ring */
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  transition: none;
+}
+
+button:not(:disabled):active,
+a.ui-interactive:active {
+  transform: translateY(1px);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-data {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.measure-prose {
+  max-width: 65ch;
+  text-wrap: pretty;
+}
+
+.head-balance {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+/* Restrained motion transitions (never transition: all) */
+.ui-interactive {
+  transition-property: color, background-color, border-color, opacity, transform;
+  transition-duration: var(--dur-micro);
+  transition-timing-function: var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
