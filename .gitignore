@@ -1,0 +1,35 @@
+# Local project-scoped caches & temp directories (strictly kept inside workspace)
+.cache/
+tmp/
+.tmp/
+.private/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+dist/
+build/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# Python (reserved for Round 3 backend build phase starting Dec 11, 2026)
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
